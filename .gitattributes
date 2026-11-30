@@ -1,0 +1,9 @@
+# Keep line endings the same on every PC (stops the LF/CRLF warnings)
+* text=auto eol=lf
+
+# Images and binary files are never changed
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.exe binary

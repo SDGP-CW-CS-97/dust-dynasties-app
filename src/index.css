@@ -1,24 +1,119 @@
-body {
-    margin: 0;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #101020;
-    color: #E3C888;
-    font-family: Georgia, serif;
+@import "./styles/theme.css";
+
+* {
+    box-sizing: border-box;
 }
 
-.app {
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: var(--body-font);
+}
+
+h1, h2, h3 {
+    font-family: var(--heading-font);
+    font-weight: normal;
+    color: var(--gold);
+    margin: 0;
+}
+
+/* Every page sits in the middle of the window */
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px;
     text-align: center;
 }
 
-.app h1 {
-    font-size: 48px;
+.page h1 {
+    font-size: 52px;
+}
+
+.page h2 {
+    font-size: 36px;
+}
+
+.page p {
+    color: var(--muted);
     margin: 0;
 }
 
-.app p {
-    color: #C4C3D3;
+/* Login and register boxes */
+.form-card {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 32px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-align: left;
+}
+
+.form-card label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.form-card input {
+    padding: 12px;
     font-size: 16px;
+    color: var(--text);
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.form-card input:focus {
+    outline: 2px solid var(--gold);
+    border-color: var(--gold);
+}
+
+.text-link {
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-size: 14px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* Grade cards */
+.grade-row {
+    display: flex;
+    gap: 20px;
+}
+
+.grade-card {
+    width: 160px;
+    padding: 28px 20px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.grade-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+}
+
+.grade-card span {
+    display: block;
+    font-family: var(--heading-font);
+    font-size: 44px;
+    color: var(--gold);
 }

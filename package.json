@@ -1,5 +1,6 @@
 {
   "name": "dust-dynasties-app",
+  "productName": "Dust & Dynasties",
   "version": "0.1.0",
   "description": "",
   "main": "main.js",

@@ -1,0 +1,17 @@
+/* Colours and fonts for the whole app. Change them here once. */
+:root {
+    --background: #101020;
+    --surface: #1A1A3A;
+    --surface-light: #24244A;
+    --text: #F5EEDD;
+    --muted: #C4C3D3;
+    --gold: #E3C888;
+    --gold-dark: #B8964F;
+    --border: #484860;
+    --error: #E0796B;
+
+    --heading-font: Georgia, "Times New Roman", serif;
+    --body-font: "Segoe UI", Arial, sans-serif;
+
+    --radius: 10px;
+}

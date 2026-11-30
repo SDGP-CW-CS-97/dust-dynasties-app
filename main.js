@@ -1,4 +1,4 @@
-const { app, BrowserWindow } = require("electron");
+const { app, BrowserWindow, Menu } = require("electron");
 const path = require("path");
 
 const isDev = process.argv.includes("--dev");
@@ -8,9 +8,17 @@ function createWindow() {
     const win = new BrowserWindow({
         width: 1280,
         height: 800,
+        minWidth: 1024,
+        minHeight: 640,
+        title: "Dust & Dynasties",
+        backgroundColor: "#101020",
     });
 
+    // No File / Edit / View menu bar, like a real game
+    Menu.setApplicationMenu(null);
+
     if (isDev) {
+        // If the page loads before Vite is ready, wait 1 second and try again
         win.webContents.on("did-fail-load", () => {
             setTimeout(() => win.loadURL(devUrl), 1000);
         });
