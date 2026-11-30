@@ -1,0 +1,24 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #101020;
+    color: #E3C888;
+    font-family: Georgia, serif;
+}
+
+.app {
+    text-align: center;
+}
+
+.app h1 {
+    font-size: 48px;
+    margin: 0;
+}
+
+.app p {
+    color: #C4C3D3;
+    font-size: 16px;
+}

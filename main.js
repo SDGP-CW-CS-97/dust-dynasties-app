@@ -1,4 +1,7 @@
 const { app, BrowserWindow } = require("electron");
+const path = require("path");
+
+const isDev = process.argv.includes("--dev");
 
 function createWindow() {
     const win = new BrowserWindow({
@@ -6,7 +9,11 @@ function createWindow() {
         height: 800,
     });
 
-    win.loadFile("index.html");
+    if (isDev) {
+        win.loadURL("http://localhost:5173");
+    } else {
+        win.loadFile(path.join(__dirname, "build", "index.html"));
+    }
 }
 
 app.whenReady().then(createWindow);
