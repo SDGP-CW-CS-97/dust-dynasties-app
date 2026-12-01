@@ -32,10 +32,17 @@
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "runAfterFinish": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "Dust & Dynasties"
+      "shortcutName": "Dust & Dynasties",
+      "installerSidebar": "assets/installerSidebar.bmp",
+      "uninstallerSidebar": "assets/installerSidebar.bmp",
+      "include": "assets/installer.nsh",
+      "removeDefaultUninstallWelcomePage": true,
+      "deleteAppDataOnUninstall": true
     }
   },
   "devDependencies": {
