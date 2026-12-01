@@ -18,6 +18,9 @@ function createWindow() {
     Menu.setApplicationMenu(null);
 
     if (isDev) {
+        // Crown icon for the window in dev mode. The installed app uses the icon inside the .exe
+        win.setIcon(path.join(__dirname, "assets", "icon.png"));
+
         // If the page loads before Vite is ready, wait 1 second and try again
         win.webContents.on("did-fail-load", () => {
             setTimeout(() => win.loadURL(devUrl), 1000);
