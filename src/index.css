@@ -19,9 +19,14 @@ h1, h2, h3 {
     margin: 0;
 }
 
-/* Every page sits in the middle of the window */
+/* Space for the title bar at the top */
+.app-content {
+    padding-top: var(--title-bar-height);
+}
+
+/* Every page sits in the middle of the window, under the title bar */
 .page {
-    min-height: 100vh;
+    min-height: calc(100vh - var(--title-bar-height));
     display: flex;
     flex-direction: column;
     align-items: center;

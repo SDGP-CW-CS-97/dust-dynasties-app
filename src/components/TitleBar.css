@@ -1,0 +1,24 @@
+/* The bar at the top of the window. Colour must match TITLE_BAR_COLOR in main.js */
+.title-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: var(--title-bar-height);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    background-color: var(--title-bar);
+    color: var(--muted);
+    font-size: 13px;
+    user-select: none;
+
+    /* Lets you drag the window by this bar */
+    -webkit-app-region: drag;
+}
+
+.title-bar img {
+    height: 16px;
+}

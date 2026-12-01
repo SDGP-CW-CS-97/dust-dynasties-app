@@ -1,17 +1,46 @@
-const { app, BrowserWindow, Menu } = require("electron");
+const { app, BrowserWindow, Menu, ipcMain, screen } = require("electron");
 const path = require("path");
+const fs = require("fs");
+const { spawn } = require("child_process");
 
 const isDev = process.argv.includes("--dev");
 const devUrl = "http://localhost:5173";
 
+// Smallest the window can get, so the pages inside don't break.
+// Anything bigger is fine, including maximised.
+const MIN_WIDTH = 1024;
+const MIN_HEIGHT = 640;
+
+// Same colours as the title bar in src/components/TitleBar.css
+const TITLE_BAR_COLOR = "#0B0B18";
+const TITLE_BAR_SYMBOLS = "#E3C888";
+const TITLE_BAR_HEIGHT = 32;
+
 function createWindow() {
+    // Start at 1280 x 800, or smaller if the screen is smaller than that
+    const screenSize = screen.getPrimaryDisplay().workAreaSize;
+
     const win = new BrowserWindow({
-        width: 1280,
-        height: 800,
-        minWidth: 1024,
-        minHeight: 640,
+        width: Math.min(1280, screenSize.width),
+        height: Math.min(800, screenSize.height),
+        minWidth: MIN_WIDTH,
+        minHeight: MIN_HEIGHT,
         title: "Dust & Dynasties",
         backgroundColor: "#101020",
+
+        // Hide the normal Windows title bar and use our own one (like Discord).
+        // Windows still draws the minimise, maximise and close buttons, in our colours.
+        titleBarStyle: "hidden",
+        titleBarOverlay: {
+            color: TITLE_BAR_COLOR,
+            symbolColor: TITLE_BAR_SYMBOLS,
+            height: TITLE_BAR_HEIGHT,
+        },
+
+        // preload.js is the safe bridge between the React pages and Electron
+        webPreferences: {
+            preload: path.join(__dirname, "preload.js"),
+        },
     });
 
     // No File / Edit / View menu bar, like a real game
@@ -31,6 +60,28 @@ function createWindow() {
         win.loadFile(path.join(__dirname, "build", "index.html"));
     }
 }
+
+// The pages ask for the version number to show it in Settings
+ipcMain.handle("get-version", () => app.getVersion());
+
+// The Uninstall button in Settings. Starts the uninstaller and closes the game.
+ipcMain.handle("uninstall", () => {
+    // In npm run dev there is nothing installed to remove
+    if (!app.isPackaged) {
+        return "dev";
+    }
+
+    // The uninstaller sits in the same folder as the game's .exe
+    const uninstaller = path.join(path.dirname(process.execPath), "Uninstall Dust & Dynasties.exe");
+    if (!fs.existsSync(uninstaller)) {
+        return "missing";
+    }
+
+    // Start it on its own so it keeps running after the game closes
+    spawn(uninstaller, [], { detached: true, stdio: "ignore" }).unref();
+    app.quit();
+    return "started";
+});
 
 app.whenReady().then(createWindow);
 

@@ -9,9 +9,11 @@
     --gold-dark: #B8964F;
     --border: #484860;
     --error: #E0796B;
+    --title-bar: #0B0B18;
 
     --heading-font: Georgia, "Times New Roman", serif;
     --body-font: "Segoe UI", Arial, sans-serif;
 
     --radius: 10px;
+    --title-bar-height: 32px;
 }
