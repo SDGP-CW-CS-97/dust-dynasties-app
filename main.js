@@ -1,10 +1,31 @@
-const { app, BrowserWindow, Menu, ipcMain, screen } = require("electron");
+const { app, BrowserWindow, Menu, ipcMain, screen, protocol, net } = require("electron");
 const path = require("path");
 const fs = require("fs");
 const { spawn } = require("child_process");
+const { pathToFileURL } = require("url");
 
 const isDev = process.argv.includes("--dev");
 const devUrl = "http://localhost:5173";
+
+// The installed game loads its pages from app://game/ instead of a file path.
+// That way image paths like "/assets/bg-title.png" work the same as in npm run dev.
+const buildFolder = path.join(__dirname, "build");
+protocol.registerSchemesAsPrivileged([
+    { scheme: "app", privileges: { standard: true, secure: true, supportFetchAPI: true } },
+]);
+
+function serveGameFiles() {
+    protocol.handle("app", (request) => {
+        const urlPath = decodeURIComponent(new URL(request.url).pathname);
+        const filePath = path.join(buildFolder, path.normalize(urlPath === "/" ? "/index.html" : urlPath));
+
+        // Only ever hand out files from inside the build folder
+        if (!filePath.startsWith(buildFolder + path.sep)) {
+            return new Response("Not found", { status: 404 });
+        }
+        return net.fetch(pathToFileURL(filePath).toString());
+    });
+}
 
 // Smallest the window can get, so the pages inside don't break.
 // Anything bigger is fine, including maximised.
@@ -57,7 +78,7 @@ function createWindow() {
 
         win.loadURL(devUrl);
     } else {
-        win.loadFile(path.join(__dirname, "build", "index.html"));
+        win.loadURL("app://game/index.html");
     }
 }
 
@@ -83,7 +104,10 @@ ipcMain.handle("uninstall", () => {
     return "started";
 });
 
-app.whenReady().then(createWindow);
+app.whenReady().then(() => {
+    serveGameFiles();
+    createWindow();
+});
 
 app.on("window-all-closed", () => {
     app.quit();

@@ -22,9 +22,18 @@ A short guide so everyone works the same way.
 | Folder | What goes in it |
 | --- | --- |
 | `src/pages/` | One file per screen, for example `Login.jsx` |
+| `src/App.jsx` | The list of screens and their addresses. Add a `Route` here for every new page |
 | `src/components/` | Small pieces used on many screens, for example `Button.jsx` |
 | `src/styles/theme.css` | Colours and fonts. Use these instead of typing colours by hand |
-| `main.js` | Electron: the window itself. Ask Anjana before changing this |
+| `src/styles/fonts.css` | The fonts packed into the app. Don't link Google Fonts, they won't load in the installed game |
+| `public/assets/` | Images for the screens. Use them as `/assets/name.png` |
+| `main.js`, `preload.js` | Electron: the window itself. Ask Anjana before changing these |
+
+## Building a screen
+
+- Move between screens with `<Link to="/login">` or `navigate("/login")` from `react-router-dom`
+- The title bar takes the top 32px. Use `var(--screen-height)` instead of `100vh` for full height screens
+- Every screen must fit without scrolling, from 1280 x 768 down to 1024 x 608 (the smallest the window goes)
 
 ## Making a change
 

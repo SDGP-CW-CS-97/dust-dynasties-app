@@ -1,10 +1,13 @@
+import { useNavigate } from "react-router-dom";
 import Button from "../components/Button.jsx";
 
 // Register screen. Only the layout for now, nothing is saved yet.
-function Register({ goTo }) {
+function Register() {
+    const navigate = useNavigate();
+
     function handleSubmit(event) {
         event.preventDefault();
-        goTo("grade");
+        navigate("/grade");
     }
 
     return (
@@ -25,7 +28,7 @@ function Register({ goTo }) {
                 </label>
                 <Button type="submit">Create account</Button>
             </form>
-            <button className="text-link" onClick={() => goTo("welcome")}>Back</button>
+            <button className="text-link" onClick={() => navigate("/")}>Back</button>
         </div>
     );
 }

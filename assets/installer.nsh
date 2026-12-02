@@ -19,9 +19,11 @@
   StrCpy $isForceCurrentInstall "1"
 !macroend
 
-; Show the list of files being removed while uninstalling
+; Show the list of files being removed while uninstalling,
+; and fix the "Dust Dynasties 0.1.0" text at the bottom of both windows (the & went missing)
 !macro customHeader
   !ifdef BUILD_UNINSTALLER
     ShowUninstDetails show
   !endif
+  BrandingText "Dust && Dynasties ${VERSION}"
 !macroend

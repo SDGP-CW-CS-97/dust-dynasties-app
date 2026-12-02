@@ -1,5 +1,8 @@
+import { useNavigate } from "react-router-dom";
 // Grade select screen. Placeholder until Imako builds the real one.
-function GradeSelect({ goTo }) {
+function GradeSelect() {
+    const navigate = useNavigate();
+
     const grades = [7, 8, 9];
 
     return (
@@ -8,7 +11,7 @@ function GradeSelect({ goTo }) {
             <p>Pick the grade you study in.</p>
             <div className="grade-row">
                 {grades.map((grade) => (
-                    <button key={grade} className="grade-card" onClick={() => goTo("welcome")}>
+                    <button key={grade} className="grade-card" onClick={() => navigate("/")}>
                         <span>{grade}</span>
                         Grade {grade}
                     </button>

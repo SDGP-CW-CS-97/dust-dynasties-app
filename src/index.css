@@ -24,9 +24,15 @@ h1, h2, h3 {
     padding-top: var(--title-bar-height);
 }
 
+/* Height of the game area under the title bar.
+   Pages should use var(--screen-height) instead of 100vh, or they end up 32px too tall. */
+:root {
+    --screen-height: calc(100vh - var(--title-bar-height));
+}
+
 /* Every page sits in the middle of the window, under the title bar */
 .page {
-    min-height: calc(100vh - var(--title-bar-height));
+    min-height: var(--screen-height);
     display: flex;
     flex-direction: column;
     align-items: center;

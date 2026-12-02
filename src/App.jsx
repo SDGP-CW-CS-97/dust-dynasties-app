@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Routes, Route } from "react-router-dom";
 import TitleBar from "./components/TitleBar.jsx";
 import SettingsMenu from "./components/SettingsMenu.jsx";
 import Welcome from "./pages/Welcome.jsx";
@@ -6,21 +6,25 @@ import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import GradeSelect from "./pages/GradeSelect.jsx";
 
-// App decides which page is on screen.
-// page holds the name of the current page, setPage changes it.
+// Every screen in the game and the address that opens it.
+// To add a screen: put the page in src/pages, import it above, then add a Route below.
+// Move between screens with <Link to="/login"> or navigate("/login").
 function App() {
-    const [page, setPage] = useState("welcome");
-
-    let currentPage = <Welcome goTo={setPage} />;
-    if (page === "login") currentPage = <Login goTo={setPage} />;
-    if (page === "register") currentPage = <Register goTo={setPage} />;
-    if (page === "grade") currentPage = <GradeSelect goTo={setPage} />;
-
-    // The title bar and settings gear stay on every page
     return (
         <>
+            {/* The title bar and settings gear stay on every screen */}
             <TitleBar />
-            <main className="app-content">{currentPage}</main>
+            <main className="app-content">
+                <Routes>
+                    <Route path="/" element={<Welcome />} />
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/register" element={<Register />} />
+                    <Route path="/grade" element={<GradeSelect />} />
+
+                    {/* Any address that doesn't exist goes back to the first screen */}
+                    <Route path="*" element={<Welcome />} />
+                </Routes>
+            </main>
             <SettingsMenu />
         </>
     );
