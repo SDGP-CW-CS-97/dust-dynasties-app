@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Button from "./Button.jsx";
 import "./SettingsMenu.css";
 
@@ -9,6 +9,8 @@ function SettingsMenu() {
     const [confirming, setConfirming] = useState(false);
     const [message, setMessage] = useState("");
     const [version, setVersion] = useState("");
+    const [updateMessage, setUpdateMessage] = useState("");
+    const checking = useRef(false);
 
     // Ask Electron for the version number once, when the app starts
     useEffect(() => {
@@ -16,6 +18,41 @@ function SettingsMenu() {
             window.game.getVersion().then(setVersion);
         }
     }, []);
+
+    // Answers to "Check for updates". If there IS an update, the update popup takes over.
+    useEffect(() => {
+        const updates = window.game?.updates;
+        if (!updates) {
+            return;
+        }
+        const stopListening = [
+            updates.onNone(() => {
+                checking.current = false;
+                setUpdateMessage("You're on the latest version.");
+            }),
+            updates.onAvailable(() => {
+                checking.current = false;
+                closePanel();
+            }),
+            updates.onError(() => {
+                if (checking.current) {
+                    checking.current = false;
+                    setUpdateMessage("Couldn't check for updates. Check your internet and try again.");
+                }
+            }),
+        ];
+        return () => stopListening.forEach((stop) => stop());
+    }, []);
+
+    async function checkForUpdates() {
+        const result = window.game ? await window.game.updates.check() : "dev";
+        if (result === "dev") {
+            setUpdateMessage("Updates only work in the installed game, not in npm run dev.");
+        } else {
+            checking.current = true;
+            setUpdateMessage("Checking...");
+        }
+    }
 
     // Esc closes the panel
     useEffect(() => {
@@ -32,6 +69,7 @@ function SettingsMenu() {
         setOpen(false);
         setConfirming(false);
         setMessage("");
+        setUpdateMessage("");
     }
 
     async function uninstall() {
@@ -72,6 +110,8 @@ function SettingsMenu() {
                             <>
                                 <h3>Settings</h3>
                                 <p className="settings-version">Version {version || "dev"}</p>
+                                <Button variant="secondary" onClick={checkForUpdates}>Check for updates</Button>
+                                {updateMessage && <p className="settings-version">{updateMessage}</p>}
                                 <button className="danger-button" onClick={() => setConfirming(true)}>
                                     Uninstall Dust &amp; Dynasties
                                 </button>

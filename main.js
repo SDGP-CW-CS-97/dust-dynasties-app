@@ -3,6 +3,7 @@ const path = require("path");
 const fs = require("fs");
 const { spawn } = require("child_process");
 const { pathToFileURL } = require("url");
+const { autoUpdater } = require("electron-updater");
 
 const isDev = process.argv.includes("--dev");
 const devUrl = "http://localhost:5173";
@@ -79,8 +80,89 @@ function createWindow() {
         win.loadURL(devUrl);
     } else {
         win.loadURL("app://game/index.html");
+
+        // Check for a new version a few seconds after the game opens
+        win.webContents.once("did-finish-load", () => {
+            setTimeout(() => checkForUpdates(win), 3000);
+        });
     }
 }
+
+// ----- Auto-update -----
+// New versions come from the GitHub Releases page. The game asks first, then
+// downloads, installs quietly and restarts itself.
+autoUpdater.autoDownload = false;
+autoUpdater.autoInstallOnAppQuit = false;
+
+let updateWindow = null;
+let manualCheck = false;
+
+function sendToPage(channel, data) {
+    if (updateWindow && !updateWindow.isDestroyed()) {
+        updateWindow.webContents.send(channel, data);
+    }
+}
+
+function checkForUpdates(win) {
+    updateWindow = win;
+    autoUpdater.checkForUpdates().catch(() => {
+        // No internet or GitHub is down: just skip it, the game still works
+    });
+}
+
+autoUpdater.on("update-available", (info) => {
+    manualCheck = false;
+    const installer = info.files && info.files[0];
+    sendToPage("update:available", {
+        version: info.version,
+        notes: typeof info.releaseNotes === "string" ? info.releaseNotes : "",
+        size: installer ? installer.size : 0,
+    });
+});
+
+autoUpdater.on("update-not-available", () => {
+    // Only tell the page when the player pressed "Check for updates" themselves
+    if (manualCheck) {
+        sendToPage("update:none");
+    }
+    manualCheck = false;
+});
+
+autoUpdater.on("download-progress", (progress) => {
+    sendToPage("update:progress", {
+        percent: progress.percent,
+        transferred: progress.transferred,
+        total: progress.total,
+    });
+});
+
+autoUpdater.on("update-downloaded", () => {
+    sendToPage("update:downloaded");
+    // Give the page a moment to show "Installing", then close, install quietly and reopen
+    setTimeout(() => autoUpdater.quitAndInstall(true, true), 1500);
+});
+
+autoUpdater.on("error", (error) => {
+    sendToPage("update:error", error ? error.message : "Unknown error");
+    manualCheck = false;
+});
+
+// "Check for updates" button in Settings
+ipcMain.handle("update-check", (event) => {
+    if (!app.isPackaged) {
+        return "dev";
+    }
+    manualCheck = true;
+    checkForUpdates(BrowserWindow.fromWebContents(event.sender));
+    return "checking";
+});
+
+// "Update now" button in the update popup
+ipcMain.handle("update-download", () => {
+    autoUpdater.downloadUpdate().catch(() => {
+        // The "error" event above already tells the page
+    });
+});
 
 // The pages ask for the version number to show it in Settings
 ipcMain.handle("get-version", () => app.getVersion());

@@ -1,14 +1,15 @@
 {
   "name": "dust-dynasties-app",
   "productName": "Dust & Dynasties",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Dust & Dynasties, a Sri Lankan history adventure game",
   "main": "main.js",
   "scripts": {
     "dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && electron . --dev\"",
     "build": "vite build",
     "start": "electron .",
-    "dist": "vite build && electron-builder --win"
+    "dist": "vite build && electron-builder --win --publish never",
+    "release": "vite build && electron-builder --win --publish always"
   },
   "keywords": [],
   "author": "SDGP CS-97",
@@ -26,6 +27,14 @@
       "main.js",
       "preload.js",
       "build/**/*"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "SDGP-CW-CS-97",
+        "repo": "dust-dynasties-app",
+        "releaseType": "draft"
+      }
     ],
     "win": {
       "target": "nsis",
@@ -70,5 +79,7 @@
     "vite": "^8.4.0",
     "wait-on": "^9.5.1"
   },
-  "dependencies": {}
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
 }

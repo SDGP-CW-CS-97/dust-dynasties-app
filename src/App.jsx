@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import TitleBar from "./components/TitleBar.jsx";
 import SettingsMenu from "./components/SettingsMenu.jsx";
+import UpdatePopup from "./components/UpdatePopup.jsx";
 import Welcome from "./pages/Welcome.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
@@ -12,7 +13,7 @@ import GradeSelect from "./pages/GradeSelect.jsx";
 function App() {
     return (
         <>
-            {/* The title bar and settings gear stay on every screen */}
+            {/* The title bar, settings gear and update popup are on every screen */}
             <TitleBar />
             <main className="app-content">
                 <Routes>
@@ -26,6 +27,7 @@ function App() {
                 </Routes>
             </main>
             <SettingsMenu />
+            <UpdatePopup />
         </>
     );
 }
