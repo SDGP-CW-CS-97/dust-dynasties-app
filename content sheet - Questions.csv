@@ -1,0 +1,16 @@
+q_id,scene_id,type,question_en,a,b,c,d,correct,explanation_en,textbook_page
+Q-001,S-G7-01,mcq,Where did most ancient Sri Lankans live?,Villages,Large modern cities,Factories,Office buildings,a,Most people lived in villages and depended on agriculture.,p. 1
+Q-002,S-G7-01,mcq,What were the two main types of farming practised?,Chena cultivation and paddy cultivation,Tea cultivation and rubber cultivation,Coffee cultivation and cocoa cultivation,Fishing and hunting,a,Chena cultivation was practised on highlands and paddy cultivation in wetland fields.,p. 1
+Q-003,S-G7-01,true_false,Ancient Sri Lankans depended on agriculture for food and livelihood.,TRUE,FALSE,,,a,The scene explains that most people depended on agriculture.,p. 1
+Q-004,S-G7-01,mcq,Where was chena cultivation practised?,In wetland fields,On highlands,Inside villages,In storage bins,b,Chena cultivation was practised on highlands.,p. 1
+Q-005,S-G7-01,mcq,Where was paddy cultivation practised?,On highlands,In forests,In wetland fields,In craft workshops,c,Paddy cultivation was practised in wetland fields.,p. 1
+Q-006,S-G7-02,mcq,What were the people in the scene working in?,Agriculture,Craft industries,Fishing,Trading,b,Chitra explains that the workers were involved in different craft industries.,p. 7
+Q-007,S-G7-02,mcq,What do blacksmiths make?,Clay pots,Jewellery,Metal items,Cloth,c,Blacksmiths make metal items.,p. 7
+Q-008,S-G7-02,mcq,Which craft worker makes clay pots?,Weaver,Potter,Goldsmith,Blacksmith,b,Potters make clay pots.,p. 7
+Q-009,S-G7-02,mcq,Which craft worker makes jewellery?,Weaver,Blacksmith,Potter,Goldsmith,d,Goldsmiths make jewellery.,p. 7
+Q-010,S-G7-02,pick_all,Which of the following are craft workers mentioned by Chitra? (Select all that apply.),Blacksmiths,Potters,Goldsmiths,Farmers,"a, b, c","The four types named in the scene are blacksmiths, potters, goldsmiths and weavers. Farmers are not included in this list of craft workers.",p. 7
+Q-011,S-G7-03,mcq,What is the traditional paddy storage bin called?,Vee Bissa,Bisokotuwa,Amuna,Wewa,a,The container is called a Vee Bissa.,p. 7
+Q-012,S-G7-03,true_false,A Vee Bissa is used to store paddy.,TRUE,FALSE,,,a,Chitra explains that the Vee Bissa is a traditional paddy storage bin.,p. 7
+Q-013,S-G7-03,mcq,Why did people store paddy?,To sell the storage container,To use the paddy later,To make jewellery,To build houses,b,Paddy was stored so it could be used later.,p. 7
+Q-014,S-G7-03,mcq,What is one benefit of storing food?,It increases food waste,It prevents food from being used,It helps prevent food waste,It changes paddy into cloth,c,The scene says food storage helps prevent food waste.,p. 7
+Q-015,S-G7-03,true_false,Stored food could be kept for future use until the next harvest.,TRUE,FALSE,,,a,"Chitra says stored food can be used later, until the next harvest.",p. 7
