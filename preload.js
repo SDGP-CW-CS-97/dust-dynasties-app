@@ -14,6 +14,12 @@ contextBridge.exposeInMainWorld("game", {
     getVersion: () => ipcRenderer.invoke("get-version"),
     uninstall: () => ipcRenderer.invoke("uninstall"),
 
+    fullscreen: {
+        get: () => ipcRenderer.invoke("fullscreen-get"),
+        set: (on) => ipcRenderer.invoke("fullscreen-set", on),
+        onChange: (callback) => listen("window:fullscreen", callback),
+    },
+
     account: {
         register: (details) => ipcRenderer.invoke("account-register", details),
         login: (details) => ipcRenderer.invoke("account-login", details),

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Button from "./Button.jsx";
+import { useFullscreen } from "./TitleBar.jsx";
 import "./SettingsMenu.css";
 
 // Gear icon in the bottom-left corner, and the settings panel it opens.
@@ -11,6 +12,7 @@ function SettingsMenu() {
     const [version, setVersion] = useState("");
     const [updateMessage, setUpdateMessage] = useState("");
     const checking = useRef(false);
+    const fullscreen = useFullscreen();
 
     // Ask Electron for the version number once, when the app starts
     useEffect(() => {
@@ -110,6 +112,9 @@ function SettingsMenu() {
                             <>
                                 <h3>Settings</h3>
                                 <p className="settings-version">Version {version || "dev"}</p>
+                                <Button variant="secondary" onClick={() => window.game?.fullscreen.set(!fullscreen)}>
+                                    {fullscreen ? "Exit fullscreen" : "Fullscreen"} (F11)
+                                </Button>
                                 <Button variant="secondary" onClick={checkForUpdates}>Check for updates</Button>
                                 {updateMessage && <p className="settings-version">{updateMessage}</p>}
                                 <button className="danger-button" onClick={() => setConfirming(true)}>

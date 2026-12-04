@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import TitleBar from "./components/TitleBar.jsx";
 import SettingsMenu from "./components/SettingsMenu.jsx";
+import InfoMenu from "./components/InfoMenu.jsx";
 import UpdatePopup from "./components/UpdatePopup.jsx";
 import { useAccount } from "./context/AccountContext.jsx";
 import Title from "./pages/Title.jsx";
@@ -55,6 +56,7 @@ function App() {
                     <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
             </main>
+            <InfoMenu />
             <SettingsMenu />
             <UpdatePopup />
         </>

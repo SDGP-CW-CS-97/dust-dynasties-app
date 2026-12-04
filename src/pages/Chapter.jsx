@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Scene from "../components/Scene.jsx";
+import ScenePlayer from "../components/ScenePlayer.jsx";
 import { useAccount } from "../context/AccountContext.jsx";
 import { getChapter } from "../data/content.js";
+import { scenePlays } from "../data/scenePlays.js";
 import { Stars } from "./Journey.jsx";
 import "./Chapter.css";
 
@@ -27,6 +29,8 @@ export default function Chapter() {
     const [sceneIndex, setSceneIndex] = useState(0);
     // Questions answered right. A set, so a question only counts once even if they rewatch and answer again
     const [rightAnswers, setRightAnswers] = useState(new Set());
+    // Scenes whose intro has been watched, so "Revisit the story" goes straight to the talking
+    const [watched, setWatched] = useState(new Set());
     const score = rightAnswers.size;
 
     if (!chapter) {
@@ -65,6 +69,7 @@ export default function Chapter() {
     function restart() {
         setSceneIndex(0);
         setRightAnswers(new Set());
+        setWatched(new Set());
         setStep("intro");
     }
 
@@ -89,7 +94,21 @@ export default function Chapter() {
                     </div>
                 )}
 
-                {step === "story" && (
+                {step === "story" && scenePlays[scene.id] && (
+                    <ScenePlayer
+                        key={scene.id}
+                        scene={scene}
+                        play={scenePlays[scene.id]}
+                        skipIntro={watched.has(scene.id)}
+                        onDone={() => {
+                            setWatched((set) => new Set(set).add(scene.id));
+                            if (scene.questions.length) setStep("quiz");
+                            else nextScene();
+                        }}
+                    />
+                )}
+
+                {step === "story" && !scenePlays[scene.id] && (
                     <Story key={scene.id} scene={scene} onDone={() => (scene.questions.length ? setStep("quiz") : nextScene())} />
                 )}
 

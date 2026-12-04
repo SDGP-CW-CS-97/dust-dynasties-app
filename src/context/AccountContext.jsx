@@ -37,9 +37,11 @@ export function AccountProvider({ children }) {
         setUser(null);
     }
 
-    // Save grade, kingdom or chapter progress, e.g. update({ grade: 7 })
+    // Save grade, kingdom, progress, name, about or picture, e.g. update({ grade: 7 })
+    // Returns an error message if it couldn't be saved (like a name that's taken)
     async function update(changes) {
         const updated = await accounts.update(changes);
+        if (updated?.error) return updated.error;
         if (updated) setUser(updated);
     }
 
@@ -95,6 +97,17 @@ function browserAccounts() {
             const save = load();
             const user = save.users[save.current];
             if (!user) return null;
+            if (changes.name !== undefined) {
+                const name = String(changes.name).trim();
+                if (!name) return { error: "Your dynast name can't be empty." };
+                if (name.length > 20) return { error: "Keep your dynast name to 20 characters or less." };
+                if (Object.values(save.users).some((u) => u !== user && u.name.toLowerCase() === name.toLowerCase())) {
+                    return { error: "That dynast name is already taken." };
+                }
+                user.name = name;
+            }
+            if (changes.about !== undefined) user.about = String(changes.about).slice(0, 200);
+            if (changes.avatar !== undefined) user.avatar = changes.avatar;
             if (changes.grade !== undefined) user.grade = changes.grade;
             if (changes.kingdom !== undefined) user.kingdom = changes.kingdom;
             if (changes.progress) user.progress = { ...user.progress, ...changes.progress };

@@ -22,3 +22,8 @@
 .title-bar img {
     height: 16px;
 }
+
+/* Fullscreen: no title bar, so the game gets its 32px back */
+html.is-fullscreen {
+    --title-bar-height: 0px;
+}

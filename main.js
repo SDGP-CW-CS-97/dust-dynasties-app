@@ -22,6 +22,7 @@ const FILE_TYPES = {
     ".css": "text/css",
     ".json": "application/json",
     ".png": "image/png",
+    ".webp": "image/webp",
     ".jpg": "image/jpeg",
     ".jpeg": "image/jpeg",
     ".svg": "image/svg+xml",
@@ -31,6 +32,7 @@ const FILE_TYPES = {
     ".mp4": "video/mp4",
     ".webm": "video/webm",
     ".mp3": "audio/mpeg",
+    ".m4a": "audio/mp4",
 };
 
 // Sends one file from the build folder. Videos ask for it in pieces ("bytes 1000 to 5000")
@@ -124,6 +126,7 @@ function createWindow() {
 
     // No File / Edit / View menu bar, like a real game
     Menu.setApplicationMenu(null);
+    setupFullscreen(win);
 
     if (isDev) {
         // Crown icon for the window in dev mode. The installed app uses the icon inside the .exe
@@ -299,11 +302,70 @@ ipcMain.handle("account-update", (event, changes) => {
     const user = save.users[save.current];
     if (!user) return null;
 
+    // New dynast name: must be filled in, not too long, and nobody else can have it
+    if (changes.name !== undefined) {
+        const name = String(changes.name).trim();
+        if (!name) return { error: "Your dynast name can't be empty." };
+        if (name.length > 20) return { error: "Keep your dynast name to 20 characters or less." };
+        const taken = Object.values(save.users).some((u) => u !== user && u.name.toLowerCase() === name.toLowerCase());
+        if (taken) return { error: "That dynast name is already taken." };
+        user.name = name;
+    }
+    if (changes.about !== undefined) user.about = String(changes.about).slice(0, 200);
+    // Profile picture, already shrunk to a small round image by the page
+    if (changes.avatar !== undefined) {
+        const avatar = changes.avatar;
+        if (avatar !== null && !(typeof avatar === "string" && avatar.startsWith("data:image/") && avatar.length < 500000)) {
+            return { error: "That picture couldn't be saved. Try a different one." };
+        }
+        user.avatar = avatar;
+    }
     if (changes.grade !== undefined) user.grade = changes.grade;
     if (changes.kingdom !== undefined) user.kingdom = changes.kingdom;
     if (changes.progress) user.progress = { ...user.progress, ...changes.progress };
     writeSave(save);
     return publicUser(user);
+});
+
+// ----- Fullscreen (F11, like Minecraft) -----
+// Remembered between launches in settings.json
+const settingsFile = () => path.join(app.getPath("userData"), "settings.json");
+
+function readSettings() {
+    try {
+        return JSON.parse(fs.readFileSync(settingsFile(), "utf8"));
+    } catch {
+        return {};
+    }
+}
+
+function writeSettings(changes) {
+    fs.writeFileSync(settingsFile(), JSON.stringify({ ...readSettings(), ...changes }, null, 2));
+}
+
+function setupFullscreen(win) {
+    if (readSettings().fullscreen) win.setFullScreen(true);
+
+    // F11 switches fullscreen on and off
+    win.webContents.on("before-input-event", (event, input) => {
+        if (input.type === "keyDown" && input.key === "F11") {
+            event.preventDefault();
+            win.setFullScreen(!win.isFullScreen());
+        }
+    });
+
+    // Tell the page, so it can hide the title bar, and remember the choice
+    const changed = () => {
+        writeSettings({ fullscreen: win.isFullScreen() });
+        if (!win.isDestroyed()) win.webContents.send("window:fullscreen", win.isFullScreen());
+    };
+    win.on("enter-full-screen", changed);
+    win.on("leave-full-screen", changed);
+}
+
+ipcMain.handle("fullscreen-get", (event) => BrowserWindow.fromWebContents(event.sender)?.isFullScreen() ?? false);
+ipcMain.handle("fullscreen-set", (event, on) => {
+    BrowserWindow.fromWebContents(event.sender)?.setFullScreen(Boolean(on));
 });
 
 // The pages ask for the version number to show it in Settings

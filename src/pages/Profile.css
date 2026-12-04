@@ -58,3 +58,41 @@
   .profile__side { flex-direction: row; flex-wrap: wrap; justify-content: center; }
   .profile__rank, .profile__status { grid-column: 1; }
 }
+
+/* ----- Editable profile: about me, picture, name ----- */
+.about { display: block; padding: 1rem 4.2rem 1.6rem 1.4rem; }
+.about__text {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #f2e9d0;
+  font-family: var(--font-lora);
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+.about__text::placeholder { color: rgba(242, 233, 208, 0.45); font-style: italic; }
+.about:focus-within { box-shadow: var(--shadow-soft), 0 0 0 1px rgba(227, 200, 136, 0.55); }
+.about__edit { display: grid; place-items: center; border: none; color: #2b2a22; cursor: pointer; transition: background 0.2s ease; }
+.about__edit:hover { background: rgba(227, 200, 136, 0.9); }
+.about__count { position: absolute; right: 1.4rem; bottom: 0.55rem; font-family: var(--font-marcellus-plain); font-size: 0.8rem; color: rgba(242, 233, 208, 0.5); }
+
+.avatar-wrap { position: relative; width: 299px; max-width: 100%; }
+.avatar { display: grid; place-items: center; width: 100%; padding: 0; overflow: hidden; cursor: pointer; color: rgba(242, 233, 177, 0.7); font-family: var(--font-marcellus-plain); font-size: 1.1rem; }
+.avatar:hover { border-color: rgba(242, 233, 177, 0.85); }
+.avatar__img { width: 100%; height: 100%; object-fit: cover; }
+.avatar__hint { opacity: 0; transition: opacity 0.2s ease; }
+.avatar:hover .avatar__hint { opacity: 1; }
+.avatar__edit { display: grid; place-items: center; border: 1px solid rgba(242, 233, 177, 0.4); color: #20251c; cursor: pointer; transition: background 0.2s ease; }
+.avatar__edit:hover { background: rgba(227, 200, 136, 0.95); }
+
+.username__name { opacity: 0.5; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.username.is-editing { box-shadow: 0 0 0 2px rgba(227, 200, 136, 0.8); }
+.username__input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; font: inherit; color: #000; }
+.username__dot { flex: none; display: grid; place-items: center; padding: 0; background: transparent; color: #000; cursor: pointer; transition: background 0.2s ease; }
+.username__dot:hover { background: rgba(0, 0, 0, 0.08); }
+
+.profile__error { margin: 0.5rem 0 0; max-width: 347px; font-family: var(--font-lora); font-size: 0.95rem; color: #f0a08f; text-align: center; }
+.username__input:focus, .username__input:focus-visible { outline: none; box-shadow: none; }

@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAccount } from "../context/AccountContext.jsx";
 import PageBackground from "../components/PageBackground.jsx";
@@ -24,7 +25,7 @@ const SIDEBAR = [
 // Figma: "Desktop - 8" (node 35:249)
 export default function Profile() {
   // Real player data from the save system
-  const { user, logout } = useAccount();
+  const { user, logout, update } = useAccount();
   const navigate = useNavigate();
   const finished = Object.values(user?.progress ?? {});
   const totalStars = finished.reduce((sum, p) => sum + p.stars, 0);
@@ -58,7 +59,7 @@ export default function Profile() {
           <section className="panel-leather">
             <span className="ornament"><Crown /></span>
             <h2 className="panel-leather__title">About me</h2>
-            <div className="panel-leather__box"><span className="panel-leather__dot" /></div>
+            <AboutMe text={user?.about ?? ""} onSave={(about) => update({ about })} />
           </section>
 
           <section className="panel-parchment">
@@ -76,8 +77,8 @@ export default function Profile() {
         </div>
 
         <div className="profile__right">
-          <div className="avatar"><span className="avatar__edit" /></div>
-          <div className="username"><span>{user?.name ?? "Username"}</span><span className="username__dot" /></div>
+          <Avatar picture={user?.avatar} onSave={(avatar) => update({ avatar })} />
+          <NameEditor name={user?.name ?? ""} onSave={(name) => update({ name })} />
           <p className="kingdom-name"><Diamond /> {(user?.kingdom ?? "No kingdom yet").toUpperCase()} <Diamond /></p>
 
           <section className="stats">
@@ -96,5 +97,177 @@ export default function Profile() {
 
       <div className="profile__back"><BackButton /></div>
     </PageBackground>
+  );
+}
+
+// ----- About me: click to write, saves when you click away -----
+function AboutMe({ text, onSave }) {
+  const [value, setValue] = useState(text);
+  const [saved, setSaved] = useState(false);
+  const box = useRef(null);
+
+  useEffect(() => setValue(text), [text]);
+
+  async function save() {
+    if (value === text) return;
+    await onSave(value.trim());
+    setSaved(true);
+    setTimeout(() => setSaved(false), 1500);
+  }
+
+  return (
+    <div className="panel-leather__box about">
+      <textarea
+        ref={box}
+        className="about__text"
+        value={value}
+        maxLength={200}
+        placeholder="Tell other dynasts about yourself..."
+        onChange={(e) => setValue(e.target.value)}
+        onBlur={save}
+        aria-label="About me"
+      />
+      <button type="button" className="panel-leather__dot about__edit" onClick={() => box.current?.focus()} title="Edit about me" aria-label="Edit about me">
+        <PencilIcon />
+      </button>
+      <span className="about__count">{saved ? "Saved ✓" : `${value.length} / 200`}</span>
+    </div>
+  );
+}
+
+// ----- Profile picture: pick an image, it's cut into a small square and saved -----
+function Avatar({ picture, onSave }) {
+  const input = useRef(null);
+  const [error, setError] = useState("");
+
+  function pick(event) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setError("Pick an image file (PNG or JPG).");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = async () => {
+        // Crop the middle square and shrink it to 256x256 so the save file stays small
+        const size = Math.min(img.width, img.height);
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 256;
+        canvas.getContext("2d").drawImage(img, (img.width - size) / 2, (img.height - size) / 2, size, size, 0, 0, 256, 256);
+        const problem = await onSave(canvas.toDataURL("image/webp", 0.85));
+        setError(problem || "");
+      };
+      img.onerror = () => setError("That image couldn't be opened. Try another one.");
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  return (
+    <div className="avatar-wrap">
+      <button type="button" className="avatar" onClick={() => input.current?.click()} title="Change profile picture" aria-label="Change profile picture">
+        {picture ? <img className="avatar__img" src={picture} alt="" /> : <span className="avatar__hint">Add a picture</span>}
+      </button>
+      <button type="button" className="avatar__edit" onClick={() => input.current?.click()} title="Change profile picture" aria-label="Change profile picture">
+        <CameraIcon />
+      </button>
+      <input ref={input} type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden onChange={pick} />
+      {error && <p className="profile__error">{error}</p>}
+    </div>
+  );
+}
+
+// ----- Dynast name: click the pencil, type, Enter to save, Esc to cancel -----
+function NameEditor({ name, onSave }) {
+  const [editing, setEditing] = useState(false);
+  const [value, setValue] = useState(name);
+  const [error, setError] = useState("");
+
+  useEffect(() => setValue(name), [name]);
+
+  async function save() {
+    if (value.trim() === name) {
+      setEditing(false);
+      setError("");
+      return;
+    }
+    const problem = await onSave(value);
+    if (problem) {
+      setError(problem);
+    } else {
+      setEditing(false);
+      setError("");
+    }
+  }
+
+  function cancel() {
+    setValue(name);
+    setEditing(false);
+    setError("");
+  }
+
+  return (
+    <>
+      <div className={`username ${editing ? "is-editing" : ""}`}>
+        {editing ? (
+          <input
+            className="username__input"
+            value={value}
+            maxLength={20}
+            autoFocus
+            onChange={(e) => setValue(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") save();
+              if (e.key === "Escape") {
+                e.stopPropagation();
+                cancel();
+              }
+            }}
+            aria-label="Dynast name"
+          />
+        ) : (
+          <span className="username__name">{name || "Username"}</span>
+        )}
+        <button
+          type="button"
+          className="username__dot"
+          onClick={editing ? save : () => setEditing(true)}
+          title={editing ? "Save name" : "Change name"}
+          aria-label={editing ? "Save name" : "Change name"}
+        >
+          {editing ? <CheckIcon /> : <PencilIcon />}
+        </button>
+      </div>
+      {error && <p className="profile__error">{error}</p>}
+    </>
+  );
+}
+
+function PencilIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z" />
+      <path d="M13.5 6.5l4 4" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 12.5l4.5 4.5L19 7" />
+    </svg>
+  );
+}
+
+function CameraIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="50%" height="50%" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+      <circle cx="12" cy="13" r="3.5" />
+    </svg>
   );
 }
