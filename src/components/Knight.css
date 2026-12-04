@@ -1,0 +1,2 @@
+.knight { position: relative; overflow: hidden; pointer-events: none; }
+.knight img { position: absolute; max-width: none; }

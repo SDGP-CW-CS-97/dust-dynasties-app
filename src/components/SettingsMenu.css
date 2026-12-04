@@ -1,7 +1,7 @@
 /* Gear icon in the bottom-left corner */
 .settings-button {
     position: fixed;
-    left: 20px;
+    right: 20px;
     bottom: 20px;
     z-index: 50;
     width: 44px;

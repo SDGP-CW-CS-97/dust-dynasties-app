@@ -1,0 +1,134 @@
+.title {
+  position: relative;
+  min-height: var(--screen-height);
+  overflow: hidden;
+  background: #0b120d;
+}
+
+/* Castle backdrop at 70% opacity, then a light blur on top (as in Figma) */
+.title__bg {
+  position: absolute;
+  inset: 0;
+  background: url("/assets/bg-title.png") center / cover no-repeat;
+  opacity: 0.7;
+}
+.title__blur {
+  position: absolute;
+  inset: 0;
+  background: rgba(217, 217, 217, 0.01);
+  backdrop-filter: blur(5px);
+}
+
+/* Knight: Figma crops a big sticker sheet, so we repeat that crop */
+.title__knight {
+  position: absolute;
+  left: -4.5%;
+  bottom: -22.7%;
+  width: clamp(200px, 28vw, 407px);
+  aspect-ratio: 407 / 775;
+  overflow: hidden;
+  pointer-events: none;
+}
+.title__knight img {
+  position: absolute;
+  max-width: none;
+  height: 199.05%;
+  width: 568.64%;
+  left: -107.27%;
+  top: -99.05%;
+}
+
+.title__content {
+  position: relative;
+  min-height: var(--screen-height);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(1.5rem, 11vh, 7rem) 1rem 2rem;
+  text-align: center;
+  color: #fff;
+}
+
+/* Language picker */
+.lang__prompt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0 0 0.7rem;
+  font-family: var(--font-caslon);
+  font-size: 1.25rem;
+}
+.lang__si { font-family: var(--font-sinhala); font-size: 1rem; align-self: center; }
+.lang__ta { font-family: var(--font-tamil); font-size: 1rem; align-self: center; }
+.lang__pills { display: flex; gap: 0.75rem; justify-content: center; }
+.lang-pill {
+  width: 111px;
+  height: 37px;
+  border-radius: 80px;
+  border: 1px solid rgba(242, 233, 177, 0.35);
+  background: rgba(127, 112, 30, 0.2);
+  color: #fff;
+  font-family: var(--font-caslon);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.lang-pill--si { font-family: var(--font-sinhala); font-size: 0.95rem; }
+.lang-pill--ta { font-family: var(--font-tamil); font-size: 0.95rem; }
+.lang-pill:hover { background: rgba(127, 112, 30, 0.4); }
+/* Active look is not in the Figma file yet, so this is a guess */
+.lang-pill.is-active { background: rgba(127, 112, 30, 0.6); border-color: var(--gold-text); }
+
+/* Headline */
+.title__tagline {
+  margin: clamp(2rem, 9vh, 4.5rem) 0 0;
+  font-family: var(--font-caslon);
+  font-size: clamp(1.2rem, 2.4vw, 2.2rem);
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+.title__logo {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-caslon);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 6.7vw, 6rem);
+  line-height: 1.1;
+  color: var(--gold-text);
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Buttons */
+.title__call,
+.title__already {
+  margin: 0;
+  font-family: var(--font-marcellus);
+  font-size: clamp(1.1rem, 2.2vw, 2rem);
+}
+.title__call { margin-top: clamp(2rem, 11vh, 7rem); margin-bottom: 0.4rem; }
+.title__already { margin-top: 1.6rem; margin-bottom: 0.4rem; }
+
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 35px;
+  border: 1px solid rgba(242, 233, 177, 0.35);
+  color: var(--gold-text);
+  font-family: var(--font-spartan);
+  text-decoration: none;
+  transition: filter 0.15s;
+}
+.cta:hover { filter: brightness(1.4); }
+.cta--main {
+  width: min(946px, 92vw);
+  height: 64px;
+  font-size: clamp(1.2rem, 2.2vw, 2rem);
+  background: linear-gradient(to right, rgba(205, 193, 119, 0.2), rgba(127, 112, 30, 0.2), rgba(242, 233, 177, 0.2));
+}
+.cta--small {
+  width: min(417px, 92vw);
+  height: 54px;
+  font-size: clamp(1.1rem, 1.9vw, 1.75rem);
+  background: linear-gradient(to right, rgba(245, 217, 117, 0.2), rgba(205, 193, 119, 0.2));
+}
+button.cta { cursor: pointer; }

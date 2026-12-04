@@ -1,7 +1,7 @@
 {
   "name": "dust-dynasties-app",
   "productName": "Dust & Dynasties",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Dust & Dynasties, a Sri Lankan history adventure game",
   "main": "main.js",
   "scripts": {

@@ -1,0 +1,15 @@
+import { Link } from "react-router-dom";
+import { Crown, Profile } from "./Icons.jsx";
+import "./TopBar.css";
+
+// Brand on the left, profile button on the right. `showProfile={false}` hides the button.
+export default function TopBar({ showProfile = true }) {
+  return (
+    <header className="topbar">
+      <Link to="/home" className="topbar__brand"><Crown /> DUST &amp; DYNASTIES</Link>
+      {showProfile && (
+        <Link to="/profile" className="topbar__profile" aria-label="Your profile"><Profile /></Link>
+      )}
+    </header>
+  );
+}

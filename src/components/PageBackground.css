@@ -1,0 +1,4 @@
+.pagebg { position: relative; min-height: var(--screen-height); overflow: hidden; background: #0b120d; color: #fff; }
+.pagebg__img { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.pagebg__blur { position: absolute; inset: 0; background: rgba(217, 217, 217, 0.01); backdrop-filter: blur(5px); }
+.pagebg__content { position: relative; min-height: var(--screen-height); display: flex; flex-direction: column; }

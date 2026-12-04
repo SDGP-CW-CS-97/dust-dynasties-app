@@ -1,0 +1,14 @@
+.intro { width: min(1369px, 96vw); margin: 1.5rem auto 2rem; text-align: center; }
+.intro__hero { position: relative; aspect-ratio: 1369 / 771; border-radius: 70px; background-size: cover; background-position: center; overflow: hidden; }
+.intro__back { position: absolute; top: 26px; left: 32px; }
+.intro__start { position: absolute; top: 4%; left: 50%; transform: translateX(-50%); display: grid; place-items: center; width: min(283px, 28%); aspect-ratio: 283 / 108; border-radius: 50%; background: rgba(127, 112, 30, 0.55); border: 1px solid rgba(242, 233, 177, 0.4); color: var(--gold-text); font-family: var(--font-marcellus-plain); font-size: clamp(0.9rem, 2.1vw, 1.9rem); text-decoration: none; text-align: center; }
+.intro__start:hover { background: rgba(127, 112, 30, 0.8); }
+.intro__welcome { position: absolute; top: 41%; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; justify-content: center; width: min(403px, 40%); padding: 0.8rem 1rem; border-radius: 100px; background: rgba(217, 217, 217, 0.1); backdrop-filter: blur(5px); color: var(--gold-text); font-family: var(--font-marcellus-plain); font-size: clamp(0.85rem, 2vw, 2rem); line-height: 1.2; }
+.intro__heading { margin: 1.2rem 0 0.2rem; font-family: var(--font-literata); font-weight: 400; font-size: clamp(1.4rem, 2.8vw, 2.5rem); color: var(--gold-text); }
+.intro__text { margin: 0 auto; max-width: 1325px; font-family: var(--font-literata); font-size: clamp(1rem, 2.2vw, 2rem); color: #e9e9e9; }
+
+/* START JOURNEY is a button now (it saves the kingdom). Picture shrinks with the window so nothing scrolls */
+.intro__start { cursor: pointer; font-family: var(--font-marcellus-plain); }
+.intro { width: auto; margin: 0.5rem auto 1rem; padding: 0 1.5rem; }
+.intro__hero { width: auto; height: calc(var(--screen-height) - 330px); max-width: 100%; margin: 0 auto; }
+.intro__text { font-size: clamp(1rem, 2.6vh, 1.6rem); max-width: 1000px; }

@@ -1,0 +1,10 @@
+.scene { position: relative; min-height: var(--screen-height); overflow: hidden; background: #0b120d; color: #fff; }
+.scene__bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.scene__blur { position: absolute; inset: 0; background: rgba(217, 217, 217, 0.01); backdrop-filter: blur(5px); }
+.scene__body { position: relative; min-height: var(--screen-height); }
+
+/* Top bar takes its own space, the page fills whatever is left (so nothing scrolls) */
+.scene__body { display: flex; flex-direction: column; }
+.scene__body > .topbar { flex: none; }
+.scene__body > :not(.topbar) { flex: 1; }
+.home__content, .journey, .placeholder { min-height: 0 !important; }

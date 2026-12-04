@@ -14,6 +14,14 @@ contextBridge.exposeInMainWorld("game", {
     getVersion: () => ipcRenderer.invoke("get-version"),
     uninstall: () => ipcRenderer.invoke("uninstall"),
 
+    account: {
+        register: (details) => ipcRenderer.invoke("account-register", details),
+        login: (details) => ipcRenderer.invoke("account-login", details),
+        current: () => ipcRenderer.invoke("account-current"),
+        logout: () => ipcRenderer.invoke("account-logout"),
+        update: (changes) => ipcRenderer.invoke("account-update", changes),
+    },
+
     updates: {
         check: () => ipcRenderer.invoke("update-check"),
         download: () => ipcRenderer.invoke("update-download"),

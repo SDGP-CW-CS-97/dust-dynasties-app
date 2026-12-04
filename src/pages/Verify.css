@@ -1,0 +1,19 @@
+.verify { position: relative; min-height: var(--screen-height); overflow: hidden; background: #0b120d; color: #fff; font-family: var(--font-libertinus); }
+.verify__bg { position: absolute; inset: 0; background: url("/assets/bg-title.png") center / cover no-repeat; }
+.verify__blur { position: absolute; inset: 0; background: rgba(217, 217, 217, 0.01); backdrop-filter: blur(5px); }
+.verify__content { position: relative; min-height: var(--screen-height); display: flex; flex-direction: column; align-items: center; padding: clamp(1.5rem, 10vh, 6.5rem) 1rem 2rem; text-align: center; }
+
+.verify__kicker { margin: 0; font-size: 1.5rem; }
+.verify__title { margin: 1.5rem 0 0; font-family: var(--font-caslon); font-weight: 400; font-size: clamp(2.4rem, 6.7vw, 6rem); color: var(--gold-text); text-shadow: var(--shadow-soft); }
+.verify__lead { margin: 2rem 0 0; max-width: 777px; font-size: clamp(1.3rem, 2.5vw, 2.25rem); }
+
+.verify__panel { width: min(975px, 94vw); margin-top: 1.5rem; padding: 1rem 1.5rem 1.5rem; border-radius: 70px; background: rgba(217, 217, 217, 0.2); box-shadow: var(--shadow-soft); display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
+.verify__panel-title { margin: 0; font-size: 1.5rem; color: var(--gold-text); }
+.verify__input { width: min(834px, 100%); height: 53px; border-radius: 40px; border: 1px solid #000; background: #e5e5e5; text-align: center; font-family: inherit; font-size: 1.5rem; color: #000; }
+.verify__input::placeholder { color: #000; opacity: 0.6; }
+.verify__hint { margin: 0; font-size: 1.25rem; }
+.verify__btn { width: min(450px, 100%); height: 54px; border: 0; border-radius: 70px; background: linear-gradient(to right, rgba(242, 233, 177, 0.2), rgba(127, 112, 30, 0.2)); color: #f5d975; font-family: inherit; font-size: 1.5rem; cursor: pointer; }
+
+.verify__resend { margin-top: 1.4rem; background: none; border: 0; color: #fff; opacity: 0.7; font-family: inherit; font-size: 1.5rem; cursor: pointer; }
+.verify__wrong { margin: 1.6rem 0 0.3rem; font-size: 1.5rem; }
+.verify__change { display: flex; align-items: center; justify-content: center; width: min(329px, 90vw); height: 46px; border-radius: 70px; background: linear-gradient(to right, rgba(127, 112, 30, 0.2), rgba(242, 233, 177, 0.2)); box-shadow: var(--shadow-soft); color: var(--gold-text); opacity: 0.85; font-size: 1.5rem; text-decoration: none; }

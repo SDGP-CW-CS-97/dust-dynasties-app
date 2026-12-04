@@ -1,0 +1,70 @@
+/* PLACEHOLDER VALUES: eyeballed from a screenshot.
+   Replace with the real values from Figma (Properties panel / variables). */
+:root {
+  --forest-900: #0c1a10;
+  --forest-700: #16301e;
+  --forest-500: #25492f;
+  --gold-500: #c9a24a;
+  --gold-300: #e3c982;
+  --parchment: #eadfc3;
+  --ink: #1b1308;
+  --danger: #b4452f;
+
+  --font-display: "Cinzel", Georgia, serif;
+  --font-body: "Cormorant Garamond", Georgia, serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --border-gold: 2px solid var(--gold-500);
+  --shadow-panel: 0 8px 30px rgba(0, 0, 0, 0.55);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root { height: 100%; margin: 0; }
+
+body {
+  background: var(--forest-900);
+  color: var(--parchment);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--gold-300);
+  letter-spacing: 0.04em;
+  margin: 0 0 0.5em;
+}
+
+:focus-visible { outline: 3px solid var(--gold-300); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* From the Figma title screen */
+:root {
+  --gold-text: #f2e9b1;
+  --font-caslon: "Libre Caslon Display", Georgia, serif;
+  --font-marcellus: "Marcellus SC", Georgia, serif;
+  --font-spartan: "League Spartan", system-ui, sans-serif;
+  --font-sinhala: "Noto Sans Sinhala", sans-serif;
+  --font-tamil: "Noto Sans Tamil", sans-serif;
+}
+
+/* Fonts used by the auth and welcome screens */
+:root {
+  --font-lora: "Lora", Georgia, serif;
+  --font-marcellus-plain: "Marcellus", Georgia, serif;
+  --font-libertinus: "Libertinus Serif Display", "Libertinus Serif", Georgia, serif;
+  --font-literata: "Literata", Georgia, serif;
+  --font-lustria: "Lustria", Georgia, serif;
+  --font-marker: "LXGW Marker Gothic", "League Spartan", sans-serif;
+  --font-lexend: "Lexend", system-ui, sans-serif;
+
+  /* Frosted glass look used on panels and cards */
+  --glass-panel: linear-gradient(to bottom, rgba(242, 233, 177, 0.2), rgba(127, 112, 30, 0.2));
+  --shadow-soft: 0 4px 4px rgba(0, 0, 0, 0.25);
+}

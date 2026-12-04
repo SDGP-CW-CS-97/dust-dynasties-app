@@ -1,8 +1,8 @@
-const { app, BrowserWindow, Menu, ipcMain, screen, protocol, net } = require("electron");
+const { app, BrowserWindow, Menu, ipcMain, screen, protocol } = require("electron");
 const path = require("path");
 const fs = require("fs");
 const { spawn } = require("child_process");
-const { pathToFileURL } = require("url");
+const { Readable } = require("stream");
 const { autoUpdater } = require("electron-updater");
 
 const isDev = process.argv.includes("--dev");
@@ -15,6 +15,63 @@ protocol.registerSchemesAsPrivileged([
     { scheme: "app", privileges: { standard: true, secure: true, supportFetchAPI: true } },
 ]);
 
+// What kind of file each ending is, so the window knows how to use it
+const FILE_TYPES = {
+    ".html": "text/html",
+    ".js": "text/javascript",
+    ".css": "text/css",
+    ".json": "application/json",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".svg": "image/svg+xml",
+    ".ico": "image/x-icon",
+    ".woff": "font/woff",
+    ".woff2": "font/woff2",
+    ".mp4": "video/mp4",
+    ".webm": "video/webm",
+    ".mp3": "audio/mpeg",
+};
+
+// Sends one file from the build folder. Videos ask for it in pieces ("bytes 1000 to 5000")
+// so they can start playing straight away and skip around, so pieces are supported too.
+function sendFile(filePath, rangeHeader) {
+    let size;
+    try {
+        size = fs.statSync(filePath).size;
+    } catch {
+        return new Response("Not found", { status: 404 });
+    }
+
+    const headers = {
+        "Content-Type": FILE_TYPES[path.extname(filePath).toLowerCase()] || "application/octet-stream",
+        "Accept-Ranges": "bytes",
+    };
+
+    // A piece of the file, like "bytes=1000-5000" or "bytes=1000-"
+    const range = /bytes=(\d*)-(\d*)/.exec(rangeHeader || "");
+    if (range && size > 0) {
+        let start = range[1] === "" ? size - Number(range[2]) : Number(range[1]);
+        let end = range[1] !== "" && range[2] !== "" ? Number(range[2]) : size - 1;
+        start = Math.max(0, start);
+        end = Math.min(end, size - 1);
+        if (start > end) {
+            return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${size}` } });
+        }
+        const piece = fs.createReadStream(filePath, { start, end });
+        return new Response(Readable.toWeb(piece), {
+            status: 206,
+            headers: { ...headers, "Content-Range": `bytes ${start}-${end}/${size}`, "Content-Length": String(end - start + 1) },
+        });
+    }
+
+    // The whole file
+    return new Response(Readable.toWeb(fs.createReadStream(filePath)), {
+        status: 200,
+        headers: { ...headers, "Content-Length": String(size) },
+    });
+}
+
 function serveGameFiles() {
     protocol.handle("app", (request) => {
         const urlPath = decodeURIComponent(new URL(request.url).pathname);
@@ -24,7 +81,7 @@ function serveGameFiles() {
         if (!filePath.startsWith(buildFolder + path.sep)) {
             return new Response("Not found", { status: 404 });
         }
-        return net.fetch(pathToFileURL(filePath).toString());
+        return sendFile(filePath, request.headers.get("range"));
     });
 }
 
@@ -162,6 +219,91 @@ ipcMain.handle("update-download", () => {
     autoUpdater.downloadUpdate().catch(() => {
         // The "error" event above already tells the page
     });
+});
+
+// ----- Accounts and save data -----
+// For now everything is saved in a file on this PC (in the game's data folder).
+// Later this gets swapped for the real database. The pages won't need to change.
+const crypto = require("crypto");
+const saveFile = () => path.join(app.getPath("userData"), "save.json");
+
+function readSave() {
+    try {
+        return JSON.parse(fs.readFileSync(saveFile(), "utf8"));
+    } catch {
+        return { users: {}, current: null };
+    }
+}
+
+function writeSave(save) {
+    fs.writeFileSync(saveFile(), JSON.stringify(save, null, 2));
+}
+
+// Passwords are never saved as they are, only scrambled (hashed) with a random salt
+function hashPassword(password, salt) {
+    return crypto.scryptSync(password, salt, 64).toString("hex");
+}
+
+// The account details the pages are allowed to see (no password stuff)
+function publicUser(user) {
+    if (!user) return null;
+    const { salt, hash, ...rest } = user;
+    return rest;
+}
+
+ipcMain.handle("account-register", (event, { name, id, password }) => {
+    const save = readSave();
+    const key = String(id || "").trim().toLowerCase();
+    name = String(name || "").trim();
+
+    if (!name || !key || !password) return { error: "Please fill in every box." };
+    if (password.length < 6) return { error: "Your realm key needs at least 6 characters." };
+    if (save.users[key]) return { error: "A Dynast with that email or phone already exists." };
+    const nameTaken = Object.values(save.users).some((u) => u.name.toLowerCase() === name.toLowerCase());
+    if (nameTaken) return { error: "That dynast name is already taken." };
+
+    const salt = crypto.randomBytes(16).toString("hex");
+    save.users[key] = { name, id: key, salt, hash: hashPassword(password, salt), grade: null, kingdom: null, progress: {} };
+    save.current = key;
+    writeSave(save);
+    return { user: publicUser(save.users[key]) };
+});
+
+ipcMain.handle("account-login", (event, { id, password }) => {
+    const save = readSave();
+    const key = String(id || "").trim().toLowerCase();
+    const user = save.users[key];
+    const ok = user && crypto.timingSafeEqual(Buffer.from(user.hash, "hex"), Buffer.from(hashPassword(password || "", user.salt), "hex"));
+    if (!ok) return { error: "Wrong email, phone or password." };
+
+    save.current = key;
+    writeSave(save);
+    return { user: publicUser(user) };
+});
+
+// Who is logged in right now (so you stay logged in after closing the game)
+ipcMain.handle("account-current", () => {
+    const save = readSave();
+    return publicUser(save.users[save.current]);
+});
+
+ipcMain.handle("account-logout", () => {
+    const save = readSave();
+    save.current = null;
+    writeSave(save);
+});
+
+// Save the grade, kingdom or chapter progress of whoever is logged in
+ipcMain.handle("account-update", (event, changes) => {
+    const save = readSave();
+    const user = save.users[save.current];
+    if (!user) return null;
+
+    if (changes.grade !== undefined) user.grade = changes.grade;
+    if (changes.kingdom !== undefined) user.kingdom = changes.kingdom;
+    if (changes.progress) user.progress = { ...user.progress, ...changes.progress };
+    writeSave(save);
+    return publicUser(user);
 });
 
 // The pages ask for the version number to show it in Settings

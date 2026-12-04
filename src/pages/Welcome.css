@@ -1,0 +1,38 @@
+
+
+
+
+
+
+
+
+
+
+.welcome__content { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 1rem 1rem 3rem; text-align: center; }
+.welcome__title { margin: 1.5rem 0 0; font-family: var(--font-literata); font-weight: 400; font-size: clamp(2.2rem, 4.9vw, 4.4rem); color: var(--gold-text); text-shadow: var(--shadow-soft); }
+.welcome__sub { margin: 1.4rem 0 0; font-family: var(--font-lustria); font-size: clamp(1.2rem, 2.2vw, 2rem); text-shadow: var(--shadow-soft); }
+.welcome__intro { margin: 1.4rem 0 0; max-width: 1137px; font-family: var(--font-lustria); font-size: clamp(1rem, 1.7vw, 1.5rem); }
+
+.welcome__cards { width: min(1204px, 100%); margin-top: 3rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.grade-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem; aspect-ratio: 388 / 443; border-radius: 80px; border: 1px solid rgba(242, 233, 177, 0.35); background: var(--glass-panel); box-shadow: var(--shadow-soft); color: var(--gold-text); text-decoration: none; transition: transform 0.15s, filter 0.15s; }
+.grade-card:hover { transform: translateY(-4px); filter: brightness(1.25); }
+.grade-card__icon { font-size: 3.4rem; }
+.grade-card__label { margin: 0.5rem 0 0; font-family: var(--font-marker); font-size: clamp(1.1rem, 2.2vw, 2rem); }
+.grade-card__num { margin: 0; font-family: var(--font-lexend); font-size: clamp(3rem, 6.7vw, 6rem); line-height: 1.1; }
+.grade-card__chapter { margin: 0.5rem 0 0; font-family: var(--font-libertinus); font-size: clamp(1.1rem, 2.2vw, 2rem); }
+
+@media (max-width: 800px) {
+  .welcome__cards { grid-template-columns: 1fr; max-width: 360px; }
+}
+
+/* Grade cards are buttons now (they save the grade). Fit them on screen without scrolling */
+.grade-card { font: inherit; cursor: pointer; }
+.welcome__title { margin-top: 0; }
+.welcome__sub { margin-top: 0.6rem; }
+.welcome__intro { margin-top: 0.8rem; }
+.welcome__cards { margin-top: 1.5rem; width: auto; grid-template-columns: repeat(3, auto); }
+.grade-card { aspect-ratio: 388 / 443; height: clamp(150px, calc(var(--screen-height) - 480px), 443px); width: auto; padding: 0 1rem; }
+.grade-card__icon { font-size: clamp(1.6rem, 5vh, 3.4rem); }
+.grade-card__label { font-size: clamp(1rem, 3vh, 2rem); }
+.grade-card__num { font-size: clamp(2rem, 8vh, 6rem); }
+.grade-card__chapter { font-size: clamp(0.9rem, 2.4vh, 1.6rem); max-width: 12em; }

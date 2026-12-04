@@ -1,0 +1,147 @@
+.auth {
+  --bg-opacity: 0.7;
+  position: relative;
+  min-height: var(--screen-height);
+  overflow: hidden;
+  background: #0b120d;
+  color: #fff;
+}
+.auth__bg {
+  position: absolute;
+  inset: 0;
+  background: url("/assets/bg-title.png") center / cover no-repeat;
+  opacity: var(--bg-opacity);
+}
+.auth__blur {
+  position: absolute;
+  inset: 0;
+  background: rgba(217, 217, 217, 0.01);
+  backdrop-filter: blur(5px);
+}
+.auth__brand {
+  position: absolute;
+  top: 43px;
+  left: 33px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-caslon);
+  font-size: 1.5rem;
+  color: var(--gold-text);
+  text-decoration: none;
+}
+
+/* Two columns: headline + knight on the left, glass form on the right */
+.auth__grid {
+  position: relative;
+  min-height: var(--screen-height);
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 657px);
+  gap: 2rem;
+  padding: 28px 42px 28px 0;
+}
+.auth__left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.auth__panel {
+  display: flex;
+  flex-direction: column;
+  padding: 4.5rem 3rem 2rem;
+  border-radius: 50px;
+  background: var(--glass-panel);
+  box-shadow: var(--shadow-soft);
+}
+.auth__panel--center { justify-content: center; padding-top: 2rem; }
+
+.auth__headline {
+  margin: 0;
+  max-width: 669px;
+  font-family: var(--font-caslon);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--gold-text);
+  text-shadow: var(--shadow-soft);
+}
+.auth__headline--xl { margin-top: 3rem; font-size: clamp(2.6rem, 6.7vw, 6rem); }
+.auth__headline--lg { margin-top: 8rem; font-size: clamp(2.2rem, 4.9vw, 4.4rem); }
+.auth__lead {
+  margin: 2rem 0 0;
+  max-width: 669px;
+  font-family: var(--font-marcellus-plain);
+  font-size: clamp(1.3rem, 2.8vw, 2.5rem);
+}
+.auth__knight {
+  position: absolute;
+  width: clamp(130px, 17vw, 300px);
+  bottom: -24%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Form */
+.field { display: grid; gap: 0.5rem; margin-bottom: 1.4rem; }
+.field label { font-family: var(--font-lora); font-size: 1.7rem; }
+.field input {
+  height: 61px;
+  padding: 0 1.25rem;
+  border-radius: 30px;
+  border: 1px solid #000;
+  background: #eaeaea;
+  color: #000;
+  font-family: var(--font-lora);
+  font-size: 1.25rem;
+}
+.field input::placeholder { color: #000; opacity: 0.7; }
+
+.glass-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  width: min(374px, 100%);
+  height: 98px;
+  margin: 0.8rem auto 0;
+  border: 0;
+  border-radius: 70px;
+  background: rgba(237, 237, 237, 0.2);
+  box-shadow: var(--shadow-soft);
+  color: var(--gold-text);
+  font-family: var(--font-marcellus-plain);
+  font-size: 2rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.glass-btn:hover { background: rgba(237, 237, 237, 0.32); }
+
+.auth__switch {
+  margin-top: 1.4rem;
+  text-align: center;
+  font-family: var(--font-marcellus-plain);
+  font-size: 1rem;
+  color: #fff;
+}
+.auth__switch a { color: inherit; }
+
+@media (max-width: 900px) {
+  .auth__grid { grid-template-columns: 1fr; padding: 5.5rem 1rem 2rem; }
+  .auth__left { display: none; }
+  .auth__panel { padding: 2rem 1.5rem; }
+}
+
+/* Error under the form, like "Wrong email, phone or password." */
+.auth__error {
+  margin: 0 0 1rem;
+  padding: 0.6rem 1rem;
+  border-radius: 14px;
+  background: rgba(150, 50, 40, 0.55);
+  border: 1px solid #e0796b;
+  color: #fff;
+  font-family: var(--font-lora);
+  font-size: 1.05rem;
+  text-align: center;
+}

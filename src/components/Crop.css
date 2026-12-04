@@ -1,0 +1,2 @@
+.crop { position: relative; overflow: hidden; pointer-events: none; }
+.crop img { position: absolute; max-width: none; }

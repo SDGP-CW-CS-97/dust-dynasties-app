@@ -1,0 +1,15 @@
+.kingdoms__content { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 0 1rem; text-align: center; }
+.kingdoms__title { margin: 1rem 0 0; font-family: var(--font-literata); font-weight: 400; font-size: clamp(1.8rem, 3.3vw, 3rem); color: var(--gold-text); }
+.kingdoms__sub { margin: 0.4rem 0 0; font-family: var(--font-literata); font-size: clamp(1rem, 1.7vw, 1.5rem); }
+.kingdoms__cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin-top: 1.6rem; }
+.kingdom-card { display: block; width: min(331px, 80vw); border-radius: 20px; overflow: hidden; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25); transition: transform 0.15s, filter 0.15s; }
+.kingdom-card:hover { transform: translateY(-6px); filter: brightness(1.2); }
+.kingdoms__prompt { margin: 1.8rem 0 0; font-family: var(--font-literata); font-size: clamp(1.1rem, 2.2vw, 2rem); color: var(--gold-text); }
+.kingdoms__back { padding: 1rem 50px 2rem; }
+
+/* Fit the cards on screen without scrolling */
+.kingdoms__cards { flex-wrap: nowrap; }
+.kingdom-card { width: auto; }
+.kingdom-card .crop { height: clamp(200px, calc(var(--screen-height) - 400px), 553px); }
+.kingdoms__prompt { margin-top: 1.2rem; }
+.kingdoms__back { padding: 0.5rem 2rem 1.5rem; }
