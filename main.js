@@ -33,6 +33,7 @@ const FILE_TYPES = {
     ".webm": "video/webm",
     ".mp3": "audio/mpeg",
     ".m4a": "audio/mp4",
+    ".wav": "audio/wav",
 };
 
 // Sends one file from the build folder. Videos ask for it in pieces ("bytes 1000 to 5000")

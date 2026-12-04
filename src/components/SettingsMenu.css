@@ -40,6 +40,8 @@
 .settings-panel {
     width: 100%;
     max-width: 380px;
+    max-height: calc(var(--screen-height) - 40px);
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -87,3 +89,13 @@
     background-color: var(--error);
     color: var(--background);
 }
+
+/* Music and button sound settings */
+.settings-sound { width: 100%; display: flex; flex-direction: column; gap: 10px; padding: 12px 16px; border: 1px solid var(--border); border-radius: var(--radius); }
+.settings-row { display: flex; align-items: center; justify-content: space-between; color: var(--text); }
+.settings-toggle { position: relative; width: 46px; height: 26px; padding: 0; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-light); cursor: pointer; transition: background 0.2s ease; }
+.settings-toggle span { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--muted); transition: transform 0.2s ease, background 0.2s ease; }
+.settings-toggle.is-on { background: var(--gold-dark); border-color: var(--gold); }
+.settings-toggle.is-on span { transform: translateX(20px); background: #fff7e0; }
+.settings-slider { width: 100%; accent-color: var(--gold); cursor: pointer; }
+.settings-slider:disabled { opacity: 0.35; cursor: default; }

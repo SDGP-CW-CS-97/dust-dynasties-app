@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Button from "./Button.jsx";
 import { useFullscreen } from "./TitleBar.jsx";
+import { getSoundSettings, onSoundSettings, setSoundSettings } from "../audio/sound.js";
 import "./SettingsMenu.css";
 
 // Gear icon in the bottom-left corner, and the settings panel it opens.
@@ -13,6 +14,8 @@ function SettingsMenu() {
     const [updateMessage, setUpdateMessage] = useState("");
     const checking = useRef(false);
     const fullscreen = useFullscreen();
+    const [sound, setSound] = useState(getSoundSettings);
+    useEffect(() => onSoundSettings(setSound), []);
 
     // Ask Electron for the version number once, when the app starts
     useEffect(() => {
@@ -112,6 +115,43 @@ function SettingsMenu() {
                             <>
                                 <h3>Settings</h3>
                                 <p className="settings-version">Version {version || "dev"}</p>
+                                <div className="settings-sound">
+                                    <div className="settings-row">
+                                        <span>Music</span>
+                                        <button
+                                            className={`settings-toggle ${sound.musicOn ? "is-on" : ""}`}
+                                            onClick={() => setSoundSettings({ musicOn: !sound.musicOn })}
+                                            role="switch"
+                                            aria-checked={sound.musicOn}
+                                            aria-label="Music"
+                                        >
+                                            <span />
+                                        </button>
+                                    </div>
+                                    <input
+                                        className="settings-slider"
+                                        type="range"
+                                        min="0"
+                                        max="0.6"
+                                        step="0.01"
+                                        value={sound.musicVolume}
+                                        disabled={!sound.musicOn}
+                                        onChange={(e) => setSoundSettings({ musicVolume: Number(e.target.value) })}
+                                        aria-label="Music volume"
+                                    />
+                                    <div className="settings-row">
+                                        <span>Button sounds</span>
+                                        <button
+                                            className={`settings-toggle ${sound.clicksOn ? "is-on" : ""}`}
+                                            onClick={() => setSoundSettings({ clicksOn: !sound.clicksOn })}
+                                            role="switch"
+                                            aria-checked={sound.clicksOn}
+                                            aria-label="Button sounds"
+                                        >
+                                            <span />
+                                        </button>
+                                    </div>
+                                </div>
                                 <Button variant="secondary" onClick={() => window.game?.fullscreen.set(!fullscreen)}>
                                     {fullscreen ? "Exit fullscreen" : "Fullscreen"} (F11)
                                 </Button>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useAccount } from "../context/AccountContext.jsx";
 import { FACES, PORTRAITS, characterImage } from "../data/scenePlays.js";
+import { holdMusic } from "../audio/sound.js";
 import "./ScenePlayer.css";
 
 // Plays one scene as an animated story: intro, then each line of dialogue with the characters
@@ -110,6 +111,9 @@ export default function ScenePlayer({ scene, play, skipIntro = false, onDone }) 
         timers.current = [];
     };
     const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
+
+    // Menu music fades out while the scene plays, and comes back for the questions
+    useEffect(() => holdMusic(), []);
 
     // ----- Fit the 16:9 stage into whatever space the window gives us -----
     useEffect(() => {

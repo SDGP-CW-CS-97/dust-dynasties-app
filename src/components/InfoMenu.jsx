@@ -102,6 +102,12 @@ function InfoMenu() {
                         </div>
                         <p className="info-note">{NOT_PLANNED}</p>
 
+                        <h4>Credits</h4>
+                        <ul className="info-stack">
+                            <li><b>Music</b> "Medieval Ambient" by DeusLower (Pixabay)</li>
+                            <li><b>Sounds</b> Button click by Aceeldon (Pixabay)</li>
+                        </ul>
+
                         <p className="info-note">Tip: press F11 for fullscreen.</p>
                         <button className="info-close" onClick={() => setOpen(false)}>Close</button>
                     </div>
